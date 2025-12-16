@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081120" />
+      <stop offset="45%" stop-color="#051021" />
+      <stop offset="100%" stop-color="#00030a" />
+    </linearGradient>
+    <linearGradient id="horizon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#001f33" stop-opacity="0" />
+      <stop offset="40%" stop-color="#002a44" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#00101a" stop-opacity="0.35" />
+    </linearGradient>
+
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="rgba(0,200,255,0.06)" stroke-width="0.8"/>
+    </pattern>
+
+    <radialGradient id="neon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#ff3bd6" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- background gradient -->
+  <rect width="100%" height="100%" fill="url(#bgGrad)" />
+
+  <!-- distant glow/horizon -->
+  <rect x="0" y="420" width="100%" height="480" fill="url(#horizon)" />
+
+  <!-- grid plane -->
+  <g transform="translate(0,540)">
+    <rect x="0" y="0" width="1600" height="400" fill="url(#grid)" opacity="0.9" />
+    <!-- perspective lines -->
+    <g stroke="rgba(0,240,255,0.06)" stroke-width="1">
+      <!-- converging lines -->
+      <path d="M800 0 L1600 400" />
+      <path d="M800 0 L0 400" />
+      <path d="M760 0 L1600 480" opacity="0.6" />
+      <path d="M840 0 L0 480" opacity="0.6" />
+    </g>
+  </g>
+
+  <!-- floating geometric neon shapes -->
+  <g filter="url(#glow)">
+    <circle cx="1280" cy="200" r="24" fill="#00f0ff" opacity="0.12" />
+    <circle cx="1280" cy="200" r="8" fill="#00f0ff" opacity="0.9" />
+
+    <rect x="220" y="160" width="220" height="6" rx="3" fill="#ff3bd6" opacity="0.08" transform="rotate(-8 330 163)" />
+    <rect x="260" y="150" width="120" height="4" rx="2" fill="#00f0ff" opacity="0.12" transform="rotate(-6 320 152)" />
+
+    <g transform="translate(420,110) rotate(-12)">
+      <rect x="0" y="0" width="160" height="100" rx="8" fill="none" stroke="#00f0ff" stroke-width="1.6" opacity="0.18"/>
+      <rect x="6" y="6" width="148" height="88" rx="6" fill="rgba(0,240,255,0.02)"/>
+    </g>
+
+    <path d="M1120 300 L1360 240 L1400 260 L1160 320 Z" fill="#ff3bd6" opacity="0.06" />
+  </g>
+
+  <!-- neon center flare -->
+  <g transform="translate(800,360)">
+    <circle r="220" fill="url(#neon)" opacity="0.06" />
+    <circle r="140" fill="url(#neon)" opacity="0.08" />
+    <circle r="60" fill="#00f0ff" opacity="0.22" />
+  </g>
+
+  <!-- subtle starfield -->
+  <g fill="#cfefff" opacity="0.6">
+    <circle cx="60" cy="60" r="1.2" opacity="0.6" />
+    <circle cx="220" cy="42" r="1.4" opacity="0.5" />
+    <circle cx="380" cy="90" r="1.1" opacity="0.5" />
+    <circle cx="520" cy="30" r="1.6" opacity="0.45" />
+    <circle cx="760" cy="80" r="1.0" opacity="0.4" />
+    <circle cx="980" cy="46" r="1.3" opacity="0.45" />
+    <circle cx="1320" cy="72" r="1.2" opacity="0.5" />
+    <circle cx="1480" cy="28" r="1.1" opacity="0.4" />
+  </g>
+
+  <!-- optional animated accent line (SMIL, degrades gracefully) -->
+  <line x1="-200" y1="480" x2="1800" y2="480" stroke="#00f0ff" stroke-width="1" stroke-opacity="0.05">
+    <animate attributeName="stroke-opacity" values="0.02;0.08;0.02" dur="6s" repeatCount="indefinite" />
+  </line>
+
+</svg>
